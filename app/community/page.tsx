@@ -1,0 +1,79 @@
+import type { Metadata } from "next";
+import { Container } from "@/components/Container";
+import { SectionHeading } from "@/components/SectionHeading";
+import { LinkButton } from "@/components/Button";
+import { CTASection } from "@/components/CTASection";
+import { NewsletterForm } from "@/components/NewsletterForm";
+
+export const metadata: Metadata = {
+  title: "Community",
+  description:
+    "The DiasporaLaunch community — a Discord for diaspora founders building in public, with weekly office hours and co-working.",
+};
+
+export default function CommunityPage() {
+  return (
+    <>
+      <section className="py-20 lg:py-24">
+        <Container className="max-w-4xl">
+          <span className="eyebrow">Community</span>
+          <h1 className="display text-hero mt-4">A room full of diaspora founders building in public.</h1>
+          <p className="mt-6 text-xl text-launch-black/75">
+            Weekly office hours, monthly virtual co-working, a member-only resource library, and the
+            kind of conversations you won&rsquo;t find in any course.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <LinkButton href="https://discord.gg/diasporalaunch" variant="primary">Join the Discord</LinkButton>
+            <LinkButton href="/contact" variant="outline">Have questions?</LinkButton>
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-16 bg-horizon-cream">
+        <Container>
+          <SectionHeading eyebrow="What's inside" title="The channels you'll live in." />
+          <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              { c: "#intros", d: "Tell the room who you are, where you're building, what you need." },
+              { c: "#ask-anything", d: "Tech, marketing, pricing, legal — get answers from peers and the team." },
+              { c: "#builds-in-public", d: "Daily ship logs. Show the receipts." },
+              { c: "#wins", d: "Celebrate first dollars, first 1k, first 10k. Loudly." },
+              { c: "#jobs-and-collabs", d: "Hire each other. Partner with each other." },
+              { c: "#office-hours", d: "Weekly live calls with founders + Yoseph." },
+            ].map((ch) => (
+              <div key={ch.c} className="card">
+                <div className="font-mono text-sm text-sankofa-red">{ch.c}</div>
+                <p className="mt-3 text-launch-black/80">{ch.d}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-20 bg-launch-black text-horizon-cream">
+        <Container className="grid lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <span className="eyebrow text-diaspora-gold">The Launchpad</span>
+            <h2 className="display text-h1 mt-3">Get the weekly newsletter.</h2>
+            <p className="mt-5 text-horizon-cream/75 max-w-md">
+              Diaspora founder wins, tools, and plays of the week. One short, useful email every
+              Tuesday.
+            </p>
+            <div className="mt-6"><NewsletterForm theme="dark" /></div>
+          </div>
+          <div className="card-dark border-horizon-cream/15">
+            <h3 className="display text-h3">What you'll get in your inbox</h3>
+            <ul className="mt-4 space-y-2 text-horizon-cream/80 text-sm">
+              <li>• One founder win, with the playbook behind it</li>
+              <li>• One tool worth installing this week</li>
+              <li>• One short essay on building between two worlds</li>
+              <li>• One opportunity (cohort, podcast, grant, job)</li>
+            </ul>
+          </div>
+        </Container>
+      </section>
+
+      <CTASection />
+    </>
+  );
+}
