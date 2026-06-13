@@ -4,7 +4,7 @@ export const site = {
   description:
     "DiasporaLaunch helps African diaspora entrepreneurs ship websites, master AI, and grow online — done with you, by a diaspora developer.",
   url: "https://diasporalaunch.com",
-  email: "hello@diasporalaunch.com",
+  email: "hello@diasporadispatch.com",
   founder: "Yoseph",
   calendly: "https://calendly.com/diasporalaunch/intro",
   social: {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/Container";
+import { site } from "@/lib/site-config";
 
 export const metadata: Metadata = { title: "Privacy Policy" };
 
@@ -30,7 +31,8 @@ export default function PrivacyPage() {
           <h2>Your rights</h2>
           <p>
             You can request a copy of your data, ask for corrections, or have it deleted by emailing
-            hello@diasporalaunch.com. We comply with GDPR and CCPA.
+            {" "}
+            {site.email}. We comply with GDPR and CCPA.
           </p>
           <h2>Cookies</h2>
           <p>
@@ -38,7 +40,7 @@ export default function PrivacyPage() {
             them in your browser without breaking the site.
           </p>
           <h2>Contact</h2>
-          <p>For privacy questions, email hello@diasporalaunch.com.</p>
+          <p>For privacy questions, email {site.email}.</p>
         </div>
       </Container>
     </section>
