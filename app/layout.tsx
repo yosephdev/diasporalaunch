@@ -5,6 +5,7 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { site } from "@/lib/site-config";
 import { PlausibleAnalytics } from "@/components/PlausibleAnalytics";
+import { Analytics } from "@vercel/analytics/next"
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const display = Inter_Tight({
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body className="min-h-screen flex flex-col">
          <PlausibleAnalytics /> 
+          <Analytics />
         <Navigation />
         <main className="flex-1">{children}</main>
         <Footer />
