@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Container } from "@/components/Container";
 import { SectionHeading } from "@/components/SectionHeading";
 import { LinkButton } from "@/components/Button";
@@ -15,16 +16,28 @@ export default function CommunityPage() {
   return (
     <>
       <section className="py-20 lg:py-24">
-        <Container className="max-w-4xl">
-          <span className="eyebrow">Community</span>
-          <h1 className="display text-hero mt-4">A room full of diaspora founders building in public.</h1>
-          <p className="mt-6 text-xl text-launch-black/75">
-            Weekly office hours, monthly virtual co-working, a member-only resource library, and the
-            kind of conversations you won&rsquo;t find in any course.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <LinkButton href="https://discord.gg/diasporalaunch" variant="primary">Join the Discord</LinkButton>
-            <LinkButton href="/contact" variant="outline">Have questions?</LinkButton>
+        <Container className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+          <div>
+            <span className="eyebrow">Community</span>
+            <h1 className="display text-hero mt-4">A room full of diaspora founders building in public.</h1>
+            <p className="mt-6 text-xl text-launch-black/75">
+              Weekly office hours, monthly virtual co-working, a member-only resource library, and the
+              kind of conversations you won&rsquo;t find in any course.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <LinkButton href="https://discord.gg/diasporalaunch" variant="primary">Join the Discord</LinkButton>
+              <LinkButton href="/contact" variant="outline">Have questions?</LinkButton>
+            </div>
+          </div>
+          <div className="relative aspect-[5/4] overflow-hidden rounded-brand border border-launch-black/10 shadow-[0_30px_80px_-34px_rgba(14,14,16,0.45)]">
+            <Image
+              src="/images/community.jpg"
+              alt="Diaspora founders collaborating in a coworking space"
+              fill
+              priority
+              sizes="(min-width: 1024px) 42vw, 100vw"
+              className="object-cover"
+            />
           </div>
         </Container>
       </section>

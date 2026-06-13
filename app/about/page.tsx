@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Container } from "@/components/Container";
 import { SectionHeading } from "@/components/SectionHeading";
 import { CTASection } from "@/components/CTASection";
@@ -85,8 +86,14 @@ export default function AboutPage() {
       {/* FOUNDER */}
       <section className="py-20 bg-launch-black text-horizon-cream">
         <Container className="grid lg:grid-cols-[1fr_1.6fr] gap-12 items-center">
-          <div className="relative aspect-square w-full max-w-sm rounded-brand bg-gradient-to-br from-diaspora-gold/30 via-launch-black to-sankofa-red/20 border border-horizon-cream/10 grid place-items-center">
-            <div className="display text-[6rem] text-diaspora-gold">Y</div>
+          <div className="relative aspect-square w-full max-w-sm overflow-hidden rounded-brand border border-horizon-cream/10">
+            <Image
+              src="/images/founder-hero.jpg"
+              alt="Yoseph, founder of DiasporaLaunch"
+              fill
+              sizes="(min-width: 1024px) 28vw, 100vw"
+              className="object-cover"
+            />
           </div>
           <div>
             <span className="eyebrow text-diaspora-gold">Meet the founder</span>

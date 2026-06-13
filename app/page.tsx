@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
 import { Container } from "@/components/Container";
 import { LinkButton } from "@/components/Button";
@@ -8,7 +9,6 @@ import { ValueCard } from "@/components/ValueCard";
 import { TestimonialCard } from "@/components/TestimonialCard";
 import { BlogCard } from "@/components/BlogCard";
 import { NewsletterForm } from "@/components/NewsletterForm";
-import { BrandPattern } from "@/components/BrandPattern";
 import { services } from "@/lib/services";
 import { values } from "@/lib/values";
 import { posts } from "@/lib/posts";
@@ -48,7 +48,14 @@ export default function HomePage() {
           </div>
           <div className="relative aspect-[5/4] w-full">
             <div className="absolute inset-0 rounded-brand overflow-hidden border border-launch-black/10 shadow-[0_30px_80px_-30px_rgba(14,14,16,0.35)]">
-              <BrandPattern className="h-full w-full" />
+              <Image
+                src="/images/brand-hero.png"
+                alt="DiasporaLaunch brand artwork"
+                fill
+                priority
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover"
+              />
             </div>
           </div>
         </Container>
@@ -77,6 +84,15 @@ export default function HomePage() {
             intro="Most diaspora founders we meet have three things in common — a real business idea grounded in lived experience, a day job that pays the bills, and a growing frustration with generic 'start a business' content that doesn't fit their life."
           />
           <div className="grid gap-4">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-brand border border-launch-black/10 shadow-[0_24px_70px_-36px_rgba(14,14,16,0.45)]">
+              <Image
+                src="/images/founder-shipping.jpg"
+                alt="Founder preparing an online business launch"
+                fill
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="object-cover"
+              />
+            </div>
             {[
               "Courses that don't match your reality.",
               "Freelancers who ghost you mid-project.",
@@ -218,9 +234,19 @@ export default function HomePage() {
               You also get The Launchpad — our weekly newsletter for diaspora founders.
             </p>
           </div>
-          <div className="card-dark border-horizon-cream/15">
-            <div className="display text-diaspora-gold text-sm">What's inside</div>
-            <ul className="mt-4 space-y-3 text-sm text-horizon-cream/85">
+          <div className="card-dark overflow-hidden border-horizon-cream/15 p-0">
+            <div className="relative aspect-[4/3] border-b border-horizon-cream/10">
+              <Image
+                src="/images/product-mockup.png"
+                alt="DiasporaLaunch starter kit product mockup"
+                fill
+                sizes="(min-width: 1024px) 36vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="p-6">
+              <div className="display text-diaspora-gold text-sm">What's inside</div>
+              <ul className="mt-4 space-y-3 text-sm text-horizon-cream/85">
               {[
                 "Business model canvas (Notion + PDF)",
                 "Dual-market positioning worksheet",
@@ -233,7 +259,8 @@ export default function HomePage() {
                   <CheckCircle2 size={18} className="text-diaspora-gold shrink-0" /> {i}
                 </li>
               ))}
-            </ul>
+              </ul>
+            </div>
           </div>
         </Container>
       </section>
