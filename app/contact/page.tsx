@@ -1,18 +1,43 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Mail, CalendarCheck } from "lucide-react";
+import { ArrowRight, Mail, CalendarCheck, Loader2 } from "lucide-react";
 import { Container } from "@/components/Container";
 import { LinkButton } from "@/components/Button";
 import { site } from "@/lib/site-config";
 
-export default function ContactPage() {
-  const [submitted, setSubmitted] = useState(false);
+type Status = "idle" | "loading" | "success" | "error";
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+export default function ContactPage() {
+  const [status, setStatus] = useState<Status>("idle");
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [form, setForm] = useState({ name: "", email: "", message: "", honeypot: "" });
+
+  function update<K extends keyof typeof form>(k: K, v: string) {
+    setForm((f) => ({ ...f, [k]: v }));
+  }
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    // TODO: wire to backend / Formspree / Resend / Netlify form
-    setSubmitted(true);
+    setStatus("loading");
+    setErrorMsg(null);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = (await res.json()) as { ok: boolean; error?: string };
+      if (!res.ok || !data.ok) {
+        setStatus("error");
+        setErrorMsg(data.error ?? "Something went wrong.");
+        return;
+      }
+      setStatus("success");
+    } catch {
+      setStatus("error");
+      setErrorMsg("Network error. Try again or email us directly.");
+    }
   }
 
   return (
@@ -56,23 +81,42 @@ export default function ContactPage() {
           </div>
 
           <form onSubmit={handleSubmit} className="card-dark border-horizon-cream/15">
-            {submitted ? (
+            {status === "success" ? (
               <div className="text-center py-10">
                 <div className="display text-diaspora-gold text-h2">Thanks.</div>
                 <p className="mt-3 text-horizon-cream/80">
-                  We&rsquo;ll be in touch within one business day. Often faster.
+                  Your brief landed. We&rsquo;ll be in touch within one business day. Often faster.
                 </p>
               </div>
             ) : (
               <>
                 <h2 className="display text-h2 text-horizon-cream">Send us a brief</h2>
+
+                {/* honeypot — visually hidden */}
+                <label
+                  aria-hidden="true"
+                  className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden"
+                >
+                  Don&apos;t fill this
+                  <input
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={form.honeypot}
+                    onChange={(e) => update("honeypot", e.target.value)}
+                  />
+                </label>
+
                 <div className="mt-6 grid gap-4">
                   <label className="block">
                     <span className="text-xs uppercase tracking-[0.18em] text-horizon-cream/60">Your name</span>
                     <input
                       required
                       name="name"
-                      className="mt-1 w-full rounded-[12px] border border-horizon-cream/15 bg-launch-black px-4 py-3 text-horizon-cream placeholder:text-horizon-cream/40 focus:outline-none focus:border-diaspora-gold"
+                      value={form.name}
+                      onChange={(e) => update("name", e.target.value)}
+                      disabled={status === "loading"}
+                      className="mt-1 w-full rounded-[12px] border border-horizon-cream/15 bg-launch-black px-4 py-3 text-horizon-cream placeholder:text-horizon-cream/40 focus:outline-none focus:border-diaspora-gold disabled:opacity-60"
                       placeholder="Sade O."
                     />
                   </label>
@@ -82,7 +126,10 @@ export default function ContactPage() {
                       required
                       type="email"
                       name="email"
-                      className="mt-1 w-full rounded-[12px] border border-horizon-cream/15 bg-launch-black px-4 py-3 text-horizon-cream placeholder:text-horizon-cream/40 focus:outline-none focus:border-diaspora-gold"
+                      value={form.email}
+                      onChange={(e) => update("email", e.target.value)}
+                      disabled={status === "loading"}
+                      className="mt-1 w-full rounded-[12px] border border-horizon-cream/15 bg-launch-black px-4 py-3 text-horizon-cream placeholder:text-horizon-cream/40 focus:outline-none focus:border-diaspora-gold disabled:opacity-60"
                       placeholder="you@example.com"
                     />
                   </label>
@@ -92,17 +139,34 @@ export default function ContactPage() {
                       required
                       name="message"
                       rows={5}
-                      className="mt-1 w-full rounded-[12px] border border-horizon-cream/15 bg-launch-black px-4 py-3 text-horizon-cream placeholder:text-horizon-cream/40 focus:outline-none focus:border-diaspora-gold"
+                      value={form.message}
+                      onChange={(e) => update("message", e.target.value)}
+                      disabled={status === "loading"}
+                      className="mt-1 w-full rounded-[12px] border border-horizon-cream/15 bg-launch-black px-4 py-3 text-horizon-cream placeholder:text-horizon-cream/40 focus:outline-none focus:border-diaspora-gold disabled:opacity-60"
                       placeholder="Tell us about the business and where you're stuck…"
                     />
                   </label>
                 </div>
+
                 <button
                   type="submit"
-                  className="btn-gold mt-6 w-full"
+                  disabled={status === "loading"}
+                  className="btn-gold mt-6 w-full disabled:opacity-70"
                 >
-                  Send brief <ArrowRight size={16} />
+                  {status === "loading" ? (
+                    <>
+                      <Loader2 size={16} className="animate-spin" /> Sending…
+                    </>
+                  ) : (
+                    <>
+                      Send brief <ArrowRight size={16} />
+                    </>
+                  )}
                 </button>
+
+                {status === "error" && errorMsg && (
+                  <p className="mt-3 text-xs text-sankofa-red">{errorMsg}</p>
+                )}
               </>
             )}
           </form>
