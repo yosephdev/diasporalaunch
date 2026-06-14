@@ -22,6 +22,13 @@ const serif = Fraunces({
 });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
+const socialImage = {
+  url: site.ogImage,
+  width: 1200,
+  height: 630,
+  alt: `${site.name} - ${site.tagline}`,
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} — ${site.tagline}`, template: `%s · ${site.name}` },
@@ -33,11 +40,13 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "en_GB",
     type: "website",
+    images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
+    images: [socialImage],
   },
   icons: { icon: "/favicon.svg" },
 };

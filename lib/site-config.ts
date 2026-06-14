@@ -2,7 +2,8 @@ export const site = {
   name: "DiasporaLaunch",
   tagline: "Build your business between two worlds.",
   description:
-    "DiasporaLaunch helps African diaspora entrepreneurs ship websites, master AI, and grow online — done with you, by a diaspora developer.",
+    "DiasporaLaunch helps African diaspora founders launch websites, use AI, and grow online with hands-on support.",
+  ogImage: "/og-image.png",
   url: "https://diasporalaunch.com",
   email: "hello@diasporadispatch.com",
   founder: "Yoseph",
