@@ -6,7 +6,7 @@ export const site = {
   url: "https://diasporalaunch.com",
   email: "hello@diasporadispatch.com",
   founder: "Yoseph",
-  calendly: "https://calendly.com/diasporalaunch/intro",
+  calendly: "https://calendly.com/hello-diasporalaunch",
   social: {
     youtube: "https://youtube.com/@diasporalaunch",
     linkedin: "https://www.linkedin.com/company/diasporalaunch",
