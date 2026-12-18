@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Container } from "@/components/Container";
 import { LinkButton } from "@/components/Button";
+import { JsonLd } from "@/components/JsonLd";
+import { site } from "@/lib/site-config";
 import { CTASection } from "@/components/CTASection";
 import { getService, services } from "@/lib/services";
 
@@ -10,18 +12,39 @@ export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const s = getService(params.slug);
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const s = getService(slug);
   if (!s) return { title: "Service" };
-  return { title: s.title, description: s.tagline };
+  return {
+    title: s.title,
+    description: s.tagline,
+    alternates: { canonical: `/services/${s.slug}` },
+  };
 }
 
-export default function ServiceDetailPage({ params }: { params: { slug: string } }) {
-  const s = getService(params.slug);
+export default async function ServiceDetailPage({ params }: Props) {
+  const { slug } = await params;
+  const s = getService(slug);
   if (!s) notFound();
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: s.title,
+          description: s.description,
+          url: `${site.url}/services/${s.slug}`,
+          serviceType: s.title,
+          areaServed: ["GB", "EU", "US", "CA", "AU"],
+          audience: { "@type": "Audience", audienceType: "African diaspora entrepreneurs" },
+          provider: { "@type": "Organization", name: site.name, url: site.url },
+        }}
+      />
       <section className="py-20 lg:py-24">
         <Container className="grid lg:grid-cols-[1.3fr_0.7fr] gap-12 items-start">
           <div>

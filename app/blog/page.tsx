@@ -6,6 +6,7 @@ import { posts } from "@/lib/posts";
 
 export const metadata: Metadata = {
   title: "Blog",
+  alternates: { canonical: "/blog" },
   description: "Field notes from the build — practical guides for African diaspora founders building online businesses.",
 };
 

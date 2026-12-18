@@ -7,6 +7,7 @@ import { CTASection } from "@/components/CTASection";
 
 export const metadata: Metadata = {
   title: "Pricing",
+  alternates: { canonical: "/pricing" },
   description:
     "Transparent pricing for websites, e-commerce, AI setup, coaching, and the Launch Accelerator. USD and GBP.",
 };
@@ -116,11 +117,11 @@ export default function PricingPage() {
               },
               {
                 q: "Why two currencies?",
-                a: "Most of our founders are in the UK, EU, US, Canada, or Australia. We don't make you do math.",
+                a: "We work with founders across the UK, EU, US, Canada, and Australia. We don't make you do math."
               },
               {
                 q: "Is there a discount for early customers?",
-                a: "Yes — founding-member pricing (30–40% off) is open through Q3 in exchange for a case study.",
+                a: "Yes — our first ten clients get founding-member pricing (30–40% off) in exchange for an honest case study.",
               },
               {
                 q: "Refunds?",

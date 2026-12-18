@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/Container";
 
-export const metadata: Metadata = { title: "Terms of Service" };
+export const metadata: Metadata = {
+  title: "Terms of Service",
+  alternates: { canonical: "/legal/terms" },
+};
 
 export default function TermsPage() {
   return (
@@ -33,7 +36,7 @@ export default function TermsPage() {
           </p>
           <h2>Liability</h2>
           <p>
-            Services are provided "as is." Our liability is limited to the amount paid for the
+            Services are provided &ldquo;as is.&rdquo; Our liability is limited to the amount paid for the
             service in the past 90 days.
           </p>
           <h2>Contact</h2>

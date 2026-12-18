@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { Container } from "@/components/Container";
 import { site } from "@/lib/site-config";
 
-export const metadata: Metadata = { title: "Privacy Policy" };
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  alternates: { canonical: "/legal/privacy" },
+};
 
 export default function PrivacyPage() {
   return (
@@ -13,7 +16,7 @@ export default function PrivacyPage() {
         <p className="mt-3 text-sm text-stone-gray">Last updated: June 2026</p>
         <div className="prose-brand mt-10">
           <p>
-            DiasporaLaunch ("we", "our") respects your privacy. This page explains what data we
+            DiasporaLaunch (&ldquo;we&rdquo;, &ldquo;our&rdquo;) respects your privacy. This page explains what data we
             collect, how we use it, and the choices you have. This is a working draft — replace with
             your finalized legal copy before launch.
           </p>

@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Container } from "@/components/Container";
+import { JsonLd } from "@/components/JsonLd";
+import { site } from "@/lib/site-config";
 import { CTASection } from "@/components/CTASection";
 import { getPost, posts } from "@/lib/posts";
 
@@ -10,10 +12,24 @@ export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const p = getPost(params.slug);
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const p = getPost(slug);
   if (!p) return { title: "Post" };
-  return { title: p.title, description: p.excerpt };
+  return {
+    title: p.title,
+    description: p.excerpt,
+    alternates: { canonical: `/blog/${p.slug}` },
+    openGraph: {
+      type: "article",
+      title: p.title,
+      description: p.excerpt,
+      url: `/blog/${p.slug}`,
+      publishedTime: p.date,
+    },
+  };
 }
 
 function renderMarkdownish(content: string) {
@@ -43,12 +59,26 @@ function renderMarkdownish(content: string) {
   });
 }
 
-export default function BlogPostPage({ params }: { params: { slug: string } }) {
-  const post = getPost(params.slug);
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params;
+  const post = getPost(slug);
   if (!post) notFound();
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          headline: post.title,
+          description: post.excerpt,
+          datePublished: post.date,
+          url: `${site.url}/blog/${post.slug}`,
+          mainEntityOfPage: `${site.url}/blog/${post.slug}`,
+          author: { "@type": "Person", name: site.founder, url: `${site.url}/about` },
+          publisher: { "@type": "Organization", name: site.name, url: site.url },
+        }}
+      />
       <section className="py-16 lg:py-20">
         <Container className="max-w-3xl">
           <Link href="/blog" className="text-sm text-stone-gray inline-flex items-center gap-1 hover:text-launch-black">

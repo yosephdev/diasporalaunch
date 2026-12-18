@@ -4,7 +4,7 @@ export const site = {
   description:
     "DiasporaLaunch helps African diaspora founders launch websites, use AI, and grow online with hands-on support.",
   ogImage: "/og-image.png",
-  url: "https://diasporalaunch.com",
+  url: "https://www.diasporalaunch.com",
   email: "hello@diasporalaunch.com",
   founder: "Yoseph",
   calendly: "https://calendly.com/hello-diasporalaunch",
@@ -39,7 +39,7 @@ export const footerLinks = {
   ],
   Resources: [
     { href: "/blog", label: "Blog" },
-    { href: "/#starter-kit", label: "Starter Kit" },
+    { href: "/#starter-kit", label: "Newsletter" },
     { href: "/contact", label: "Book a call" },
   ],
   Legal: [

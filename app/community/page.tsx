@@ -8,8 +8,9 @@ import { NewsletterForm } from "@/components/NewsletterForm";
 
 export const metadata: Metadata = {
   title: "Community",
+  alternates: { canonical: "/community" },
   description:
-    "The DiasporaLaunch community — a Discord for diaspora founders building in public, with weekly office hours and co-working.",
+    "The DiasporaLaunch community for African diaspora founders building in public — office hours, co-working, and peer support. Join the waitlist.",
 };
 
 export default function CommunityPage() {
@@ -18,14 +19,20 @@ export default function CommunityPage() {
       <section className="py-20 lg:py-24">
         <Container className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div>
-            <span className="eyebrow">Community</span>
+            <span className="eyebrow">Community · opening soon</span>
             <h1 className="display text-hero mt-4">A room full of diaspora founders building in public.</h1>
             <p className="mt-6 text-xl text-launch-black/75">
               Weekly office hours, monthly virtual co-working, a member-only resource library, and the
-              kind of conversations you won&rsquo;t find in any course.
+              kind of conversations you won&rsquo;t find in any course. We&rsquo;re opening the doors
+              to a small founding group first.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <LinkButton href="https://discord.gg/diasporalaunch" variant="primary">Join the Discord</LinkButton>
+            <div className="mt-8">
+              <p className="mb-3 text-sm font-medium text-launch-black/80">
+                Join the waitlist — we&rsquo;ll email you the invite when it opens.
+              </p>
+              <NewsletterForm source="community_waitlist" />
+            </div>
+            <div className="mt-4">
               <LinkButton href="/contact" variant="outline">Have questions?</LinkButton>
             </div>
           </div>
@@ -44,7 +51,7 @@ export default function CommunityPage() {
 
       <section className="py-16 bg-horizon-cream">
         <Container>
-          <SectionHeading eyebrow="What's inside" title="The channels you'll live in." />
+          <SectionHeading eyebrow="What's planned" title="The channels you'll live in." />
           <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               { c: "#intros", d: "Tell the room who you are, where you're building, what you need." },
@@ -75,7 +82,7 @@ export default function CommunityPage() {
             <div className="mt-6"><NewsletterForm theme="dark" /></div>
           </div>
           <div className="card-dark border-horizon-cream/15">
-            <h3 className="display text-h3">What you'll get in your inbox</h3>
+            <h3 className="display text-h3">What you&rsquo;ll get in your inbox</h3>
             <ul className="mt-4 space-y-2 text-horizon-cream/80 text-sm">
               <li>• One founder win, with the playbook behind it</li>
               <li>• One tool worth installing this week</li>

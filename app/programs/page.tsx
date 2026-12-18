@@ -7,6 +7,7 @@ import { CTASection } from "@/components/CTASection";
 
 export const metadata: Metadata = {
   title: "Programs",
+  alternates: { canonical: "/programs" },
   description: "Cohort-based programs for diaspora founders: Launch Accelerator, Creator Stack, Micro-SaaS Track.",
 };
 

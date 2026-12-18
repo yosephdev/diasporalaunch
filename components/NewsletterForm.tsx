@@ -71,6 +71,8 @@ export function NewsletterForm({ theme = "light", source = "website" }: Props) {
         <input
           type="email"
           required
+          aria-label="Email address"
+          autoComplete="email"
           placeholder="you@example.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}

@@ -6,7 +6,6 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { CTASection } from "@/components/CTASection";
 import { ServiceCard } from "@/components/ServiceCard";
 import { ValueCard } from "@/components/ValueCard";
-import { TestimonialCard } from "@/components/TestimonialCard";
 import { BlogCard } from "@/components/BlogCard";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { services } from "@/lib/services";
@@ -64,14 +63,12 @@ export default function HomePage() {
       {/* SOCIAL PROOF */}
       <section className="border-y border-mist bg-white/40">
         <Container className="py-8 flex flex-wrap items-center justify-between gap-6">
-          <span className="eyebrow">As featured in / partners</span>
-          <div className="flex flex-wrap items-center gap-x-10 gap-y-3 text-launch-black/40 display font-bold text-lg">
-            <span>BBC Africa</span>
-            <span>Techpoint</span>
-            <span>Quartz Africa</span>
-            <span>SideHustle Pro</span>
-            <span>Black Tech Pipeline</span>
-          </div>
+          <span className="eyebrow">Tools we build with</span>
+          <ul className="flex flex-wrap items-center gap-x-10 gap-y-3 text-launch-black/45 display font-bold text-lg">
+            {["Next.js", "Shopify", "WordPress", "Webflow", "Stripe", "Claude + ChatGPT"].map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
         </Container>
       </section>
 
@@ -189,30 +186,29 @@ export default function HomePage() {
       {/* TESTIMONIALS */}
       <section className="py-24">
         <Container>
-          <SectionHeading
-            eyebrow="Founders we've built with"
-            title="Receipts, not hype."
-            intro="Real diaspora founders, real revenue, real builds. Names changed where requested."
-          />
-          <div className="mt-12 grid md:grid-cols-3 gap-6">
-            <TestimonialCard
-              quote="Yoseph rebuilt my Shopify in eight days and showed me how to maintain it. My first month after launch I did £6,400 — best month I've ever had."
-              name="Adaeze N."
-              role="Founder, Afro hair-care brand · Manchester"
-              metric="£6.4k"
+          <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
+            <SectionHeading
+              eyebrow="Founding clients"
+              title="Be one of our first ten builds."
+              intro="We're new, and we'd rather show receipts than make them up. Our first ten clients get founding-member pricing in exchange for an honest case study once your build is live."
             />
-            <TestimonialCard
-              quote="The AI stack alone saved me twelve hours a week. The community is the part I didn't know I needed."
-              name="Kofi M."
-              role="Indie SaaS founder · Toronto"
-              metric="12 hrs/wk"
-            />
-            <TestimonialCard
-              quote="I came in with an audience and no infrastructure. I left with a real funnel, a product, and a roadmap I trust."
-              name="Lola B."
-              role="Creator + Cookbook Author · Atlanta"
-              metric="$3.2k MRR"
-            />
+            <div className="card">
+              <ul className="space-y-3">
+                {[
+                  "30–40% off any service or program",
+                  "Direct line to Yoseph through the whole build",
+                  "You own every file, account, and login",
+                  "Your story featured (only if you want it to be)",
+                ].map((i) => (
+                  <li key={i} className="flex gap-3 text-launch-black/85">
+                    <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-continental-green" /> {i}
+                  </li>
+                ))}
+              </ul>
+              <LinkButton href="/contact" variant="primary" className="mt-6">
+                Claim a founding spot <ArrowRight size={16} />
+              </LinkButton>
+            </div>
           </div>
         </Container>
       </section>
@@ -221,31 +217,32 @@ export default function HomePage() {
       <section id="starter-kit" className="py-24 bg-launch-black text-horizon-cream">
         <Container className="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-center">
           <div>
-            <span className="eyebrow text-diaspora-gold">Free download</span>
-            <h2 className="display text-h1 mt-3">The Diaspora Founder Starter Kit</h2>
+            <span className="eyebrow text-diaspora-gold">The Launchpad · free</span>
+            <h2 className="display text-h1 mt-3">Join The Launchpad newsletter.</h2>
             <p className="mt-4 text-horizon-cream/75 max-w-xl">
-              The 30-page Notion + PDF kit we wish we had when we started. Business model canvas,
-              dual-market positioning worksheet, tech stack checklist, and a 90-day plan.
+              One short, practical email a week for diaspora founders: a tool worth installing, a
+              play that worked, and an opportunity worth your time. Subscribers get the Diaspora
+              Founder Starter Kit free the moment it&rsquo;s ready.
             </p>
             <div className="mt-6">
-              <NewsletterForm theme="dark" />
+              <NewsletterForm theme="dark" source="starter_kit" />
             </div>
             <p className="mt-3 text-xs text-horizon-cream/55">
-              You also get The Launchpad — our weekly newsletter for diaspora founders.
+              No spam. Unsubscribe in one click.
             </p>
           </div>
           <div className="card-dark overflow-hidden border-horizon-cream/15 p-0">
             <div className="relative aspect-[4/3] border-b border-horizon-cream/10">
               <Image
                 src="/images/product-mockup.png"
-                alt="DiasporaLaunch starter kit product mockup"
+                alt="Preview of the upcoming Diaspora Founder Starter Kit"
                 fill
                 sizes="(min-width: 1024px) 36vw, 100vw"
                 className="object-cover"
               />
             </div>
             <div className="p-6">
-              <div className="display text-diaspora-gold text-sm">What's inside</div>
+              <div className="display text-diaspora-gold text-sm">Coming soon: the Starter Kit</div>
               <ul className="mt-4 space-y-3 text-sm text-horizon-cream/85">
               {[
                 "Business model canvas (Notion + PDF)",

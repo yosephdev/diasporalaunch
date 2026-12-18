@@ -10,6 +10,7 @@ import { values } from "@/lib/values";
 
 export const metadata: Metadata = {
   title: "About",
+  alternates: { canonical: "/about" },
   description:
     "Built by a diaspora developer who watched too many brilliant founders get stuck on the tech and marketing.",
 };

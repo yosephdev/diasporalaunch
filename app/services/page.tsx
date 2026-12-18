@@ -7,6 +7,7 @@ import { services } from "@/lib/services";
 
 export const metadata: Metadata = {
   title: "Services",
+  alternates: { canonical: "/services" },
   description:
     "Done-with-you websites, e-commerce, SEO, AI automation, founder coaching, and the Launch Accelerator.",
 };
