@@ -11,9 +11,8 @@ export const site = {
   social: {
     youtube: "https://youtube.com/@diasporalaunch",
     linkedin: "https://www.linkedin.com/company/diasporalaunch",
-    twitter: "https://twitter.com/diasporalaunch",
-    instagram: "https://instagram.com/diasporalaunch",
-    tiktok: "https://tiktok.com/@diasporalaunch",
+    x: "https://x.com/diasporalaunch",
+    // Add instagram / tiktok here once those accounts exist and have posts.
   },
 } as const;
 

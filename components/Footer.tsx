@@ -43,9 +43,7 @@ export function Footer() {
           <div className="flex gap-5">
             <a href={site.social.youtube} className="hover:text-diaspora-gold">YouTube</a>
             <a href={site.social.linkedin} className="hover:text-diaspora-gold">LinkedIn</a>
-            <a href={site.social.twitter} className="hover:text-diaspora-gold">Twitter</a>
-            <a href={site.social.instagram} className="hover:text-diaspora-gold">Instagram</a>
-            <a href={site.social.tiktok} className="hover:text-diaspora-gold">TikTok</a>
+            <a href={site.social.x} className="hover:text-diaspora-gold">X</a>
           </div>
         </Container>
       </div>

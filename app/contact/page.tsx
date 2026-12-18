@@ -177,13 +177,12 @@ export default function ContactPage() {
         <Container>
           <h2 className="display text-h2">Or just say hi.</h2>
           <p className="mt-3 text-launch-black/75 max-w-2xl">
-            We&rsquo;re active on YouTube, LinkedIn, and Twitter. DMs are open. Tell us what you&rsquo;re building.
+            Find us on LinkedIn, YouTube, and X. DMs are open. Tell us what you&rsquo;re building.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <LinkButton href={site.social.youtube} variant="outline">YouTube</LinkButton>
             <LinkButton href={site.social.linkedin} variant="outline">LinkedIn</LinkButton>
-            <LinkButton href={site.social.twitter} variant="outline">Twitter</LinkButton>
-            <LinkButton href={site.social.instagram} variant="outline">Instagram</LinkButton>
+            <LinkButton href={site.social.x} variant="outline">X</LinkButton>
           </div>
         </Container>
       </section>
